@@ -56,3 +56,18 @@ exit 0
 
 cela vous permettra d'invoquer la récupération de vos
 configs `ssh` via `ctrl+u` depuis `tv ssh`.
+
+## Tests
+
+```
+nix flake check
+```
+
+Cette commande lance deux vérifications, définies dans `tests/default.nix` :
+
+- `shellcheck` sur les commandes `source`, `preview` et `connect` de `ssh.toml` ;
+- la commande `source` exécutée sur le faux `~/.ssh` de `tests/fixtures/home`,
+  dont la sortie doit être égale à `tests/fixtures/expected-hosts`.
+
+Pour ajouter un cas : compléter `tests/fixtures/home/.ssh/` et
+`tests/fixtures/expected-hosts` (une entrée par ligne, triées).
