@@ -38,6 +38,13 @@ de vous connecter aux machines déclarées.
 
 Pour cela, vos configs doivent être dans `~/.ssh/config.d`.
 
+> **Limitation connue** : `source.command` liste uniquement les blocs `Host`
+> physiquement présents sous `~/.ssh/` (`config` et `config.d/*`). Les
+> directives `Include` de `ssh_config(5)` pointant en dehors de `~/.ssh`
+> (ex. `/etc/ssh/ssh_config.d/*.conf`) ne sont pas suivies : les hôtes
+> qu'elles déclarent sont connectables via `ssh <host>` mais n'apparaissent
+> pas dans le channel `tv ssh`. Voir issue #12.
+
 ### Ajouter des scripts
 
 Par exemple, si vos configs sont dans `vaultwarden`, vous
