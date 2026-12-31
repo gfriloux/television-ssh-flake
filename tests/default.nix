@@ -33,4 +33,20 @@ in {
       diff -u ${./fixtures/expected-hosts} actual
       touch "$out"
     '';
+
+  # Runs preview.command as television does, with `{}` replaced by the fixture
+  # host `work`, and compares what it prints with
+  # ./fixtures/expected-preview-work. bat stays in the pipeline; its colour
+  # escapes and grid lines are removed before the comparison because they
+  # depend on the bat version and theme, not on ssh.toml.
+  preview =
+    pkgs.runCommand "check-ssh-toml-preview" {
+      nativeBuildInputs = [pkgs.gawk pkgs.findutils pkgs.bat pkgs.gnused pkgs.diffutils];
+    } ''
+      export HOME=${./fixtures/home}
+      sh -c ${pkgs.lib.escapeShellArg (builtins.replaceStrings ["{}"] ["work"] channel.preview.command)} > raw
+      sed -e 's/\x1b\[[0-9;]*m//g' -e '/^─*$/d' raw > actual
+      diff -u ${./fixtures/expected-preview-work} actual
+      touch "$out"
+    '';
 }

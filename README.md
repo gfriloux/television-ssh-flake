@@ -70,11 +70,16 @@ configs `ssh` via `ctrl+u` depuis `tv ssh`.
 nix flake check
 ```
 
-Cette commande lance deux vérifications, définies dans `tests/default.nix` :
+Cette commande lance trois vérifications, définies dans `tests/default.nix` :
 
 - `shellcheck` sur les commandes `source`, `preview` et `connect` de `ssh.toml` ;
 - la commande `source` exécutée sur le faux `~/.ssh` de `tests/fixtures/home`,
-  dont la sortie doit être égale à `tests/fixtures/expected-hosts`.
+  dont la sortie doit être égale à `tests/fixtures/expected-hosts` ;
+- la commande `preview` exécutée sur le même faux `~/.ssh` pour l'hôte `work`,
+  dont la sortie (sans les couleurs de `bat`) doit être égale à
+  `tests/fixtures/expected-preview-work`.
 
 Pour ajouter un cas : compléter `tests/fixtures/home/.ssh/` et
-`tests/fixtures/expected-hosts` (une entrée par ligne, triées).
+`tests/fixtures/expected-hosts` (une entrée par ligne, triées). Si le nouveau
+cas contient le mot `work`, mettre aussi à jour
+`tests/fixtures/expected-preview-work`.
