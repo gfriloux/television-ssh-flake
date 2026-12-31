@@ -1,0 +1,4 @@
+# Fake ~/.ssh/config.d/work.conf: hosts are also read from config.d.
+Host work
+  HostName 192.0.2.10
+  User admin
